@@ -67,7 +67,7 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <div className={styles.card}>
-        <div className={styles.label}>Week Number</div>
+        {/* <div className={styles.label}>Week Number</div> */}
         <div className={styles.weekNumber}>{data?.weekNumber ?? "N/A"}</div>
         <div className={styles.lastUpdated}>
           Last updated:{" "}
