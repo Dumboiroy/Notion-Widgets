@@ -1,0 +1,113 @@
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 60px 80px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  min-width: 400px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+}
+
+.label {
+  font-size: 24px;
+  color: #888;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.weekNumber {
+  font-size: 120px;
+  font-weight: 700;
+  color: #667eea;
+  line-height: 1;
+  margin: 20px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lastUpdated {
+  font-size: 14px;
+  color: #aaa;
+  margin-top: 30px;
+  font-style: italic;
+}
+
+/* Loading state */
+.loader {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #667eea;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error state */
+.error {
+  border: 3px solid #ff6b6b;
+}
+
+.errorIcon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.errorText {
+  font-size: 18px;
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .card {
+    min-width: 300px;
+    padding: 40px 50px;
+  }
+
+  .label {
+    font-size: 18px;
+  }
+
+  .weekNumber {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    min-width: 250px;
+    padding: 30px 40px;
+  }
+
+  .weekNumber {
+    font-size: 60px;
+  }
+}
