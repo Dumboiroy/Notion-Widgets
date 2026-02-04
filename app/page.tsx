@@ -25,6 +25,7 @@ export default function Home() {
 
       const result = await response.json();
       setData(result);
+      console.warn(result);
       setError(null);
     } catch (err: any) {
       setError(err.message);

@@ -33,24 +33,28 @@ export async function GET(request: NextRequest) {
 
     const page = response.results[0];
 
-    // Extract the "Week Number" property
+    // Extract the "Formula" property
     // @ts-ignore - Notion types can be complex
     const properties = page.properties;
+    console.log(properties);
     let weekNumber = null;
 
     // Try different property types
-    if (properties["Week Number"]) {
-      const prop = properties["Week Number"];
+    if (properties["Formula"]) {
+      const prop = properties["Formula"];
+      console.log("found property");
 
       // Handle different property types
-      if (prop.type === "number") {
-        weekNumber = prop.number;
-      } else if (prop.type === "title") {
-        weekNumber = prop.title[0]?.plain_text || null;
-      } else if (prop.type === "rich_text") {
-        weekNumber = prop.rich_text[0]?.plain_text || null;
-      } else if (prop.type === "select") {
-        weekNumber = prop.select?.name || null;
+      if (prop.type === "formula") {
+        if (prop.formula.type === "string") {
+          weekNumber = prop.formula.string;
+        } else if (prop.formula.type === "number") {
+          weekNumber = prop.formula.number;
+        } else if (prop.formula.type === "boolean") {
+          weekNumber = prop.formula.boolean;
+        } else if (prop.formula.type === "date") {
+          weekNumber = prop.formula.date;
+        }
       }
     }
 
