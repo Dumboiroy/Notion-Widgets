@@ -20,7 +20,7 @@ A beautiful, live-updating widget that displays the "Week Number" from your Noti
 3. Give it a name (e.g., "Week Widget")
 4. Select the workspace where your database lives
 5. Click **Submit**
-6. Copy the **Internal Integration Token** (starts with `secret_`)
+6. Copy the **![1786374658274](image/README/1786374658274.png)Internal Integration Token** (starts with `secret_`)
 
 ### Step 2: Share Your Database with the Integration
 
@@ -104,6 +104,12 @@ Your Notion database should have:
 
 - At least 1 row of data
 - A property called **"Week Number"** (can be Number, Text, Title, or Select type)
+
+## 📅 Weekly Page Creation
+
+This is how I get Notion to add a new page each week, from one date to another date:
+
+![Per-week auto page](./image/README/per-week-auto-page.png)
 
 ## 🔧 Customization
 
