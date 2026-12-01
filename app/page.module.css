@@ -2,61 +2,64 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   background: #000;
-  padding: 20px;
+  padding: clamp(0px, 3vmin, 20px);
+  overflow: hidden;
+  /* Makes cq* units in children resolve against this box */
+  container-type: size;
 }
 
 .card {
   background: #000;
-  border-radius: 24px;
-  padding: 60px 80px;
+  border: max(2px, 0.6cqmin) solid #fff;
+  border-radius: 6cqmin;
+  padding: 4cqmin 6cqmin;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   text-align: center;
-  min-width: 400px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  border: 3px solid #fff;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .label {
-  font-size: 24px;
+  font-size: clamp(8px, 6cqmin, 24px);
   color: #888;
   font-weight: 500;
-  letter-spacing: 2px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 20px;
+  margin-bottom: 3cqmin;
 }
 
 .weekNumber {
-  font-size: 120px;
+  font-size: 55cqmin;
   font-weight: 700;
   color: #667eea;
   line-height: 1;
-  margin: 20px 0;
+  margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .lastUpdated {
-  font-size: 14px;
+  font-size: clamp(8px, 6cqmin, 14px);
   color: #aaa;
-  margin-top: 30px;
+  margin-top: 3cqmin;
   font-style: italic;
 }
 
 /* Loading state */
 .loader {
-  border: 8px solid #f3f3f3;
-  border-top: 8px solid #667eea;
+  border: max(2px, 3cqmin) solid #f3f3f3;
+  border-top: max(2px, 3cqmin) solid #667eea;
   border-radius: 50%;
-  width: 80px;
-  height: 80px;
+  width: 30cqmin;
+  height: 30cqmin;
   animation: spin 1s linear infinite;
   margin: 0 auto;
 }
@@ -72,43 +75,24 @@
 
 /* Error state */
 .error {
-  border: 3px solid #ff6b6b;
+  border: max(2px, 0.6cqmin) solid #ff6b6b;
 }
 
 .errorIcon {
-  font-size: 60px;
-  margin-bottom: 20px;
+  font-size: 25cqmin;
+  line-height: 1;
+  margin-bottom: 4cqmin;
 }
 
 .errorText {
-  font-size: 18px;
+  font-size: clamp(10px, 8cqmin, 18px);
   color: #ff6b6b;
   font-weight: 500;
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
-  .card {
-    min-width: 300px;
-    padding: 40px 50px;
-  }
-
-  .label {
-    font-size: 18px;
-  }
-
-  .weekNumber {
-    font-size: 80px;
-  }
-}
-
-@media (max-width: 480px) {
-  .card {
-    min-width: 250px;
-    padding: 30px 40px;
-  }
-
-  .weekNumber {
-    font-size: 60px;
+/* Hide the timestamp when the frame is too short to fit it */
+@container (max-height: 140px) {
+  .lastUpdated {
+    display: none;
   }
 }
