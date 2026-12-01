@@ -38,8 +38,12 @@
 }
 
 .weekNumber {
-  font-size: 55cqmin;
-  font-weight: 700;
+  font-size: min(55cqh, 38cqw);
+  font-weight: var(--weight, 500);
+  -webkit-text-stroke: 0.5cqmin currentColor;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  max-width: 100%;
   color: #667eea;
   line-height: 1;
   margin: 0;
